@@ -136,15 +136,27 @@ function launchAntigravity(appDir) {
   }
 }
 
+function runGitWithFallback(argsStr, opts) {
+  try {
+    execSync(`git ${argsStr}`, opts);
+  } catch (err) {
+    if (process.platform === 'win32') {
+      execSync(`git -c http.sslBackend=openssl ${argsStr}`, opts);
+    } else {
+      throw err;
+    }
+  }
+}
+
 function syncUpstreamRepo() {
   fs.mkdirSync(CACHE_DIR, { recursive: true });
   if (!fs.existsSync(path.join(UPSTREAM_DIR, '.git'))) {
     console.log('[*] Cloning latest upstream Chinese localization dictionary...');
-    execSync(`git clone --depth 1 "${UPSTREAM_REPO}" "${UPSTREAM_DIR}"`, { stdio: 'inherit' });
+    runGitWithFallback(`clone --depth 1 "${UPSTREAM_REPO}" "${UPSTREAM_DIR}"`, { stdio: 'inherit' });
   } else {
     console.log('[*] Syncing latest upstream Chinese localization dictionary...');
     try {
-      execSync('git pull --ff-only', { cwd: UPSTREAM_DIR, stdio: 'inherit' });
+      runGitWithFallback('pull --ff-only', { cwd: UPSTREAM_DIR, stdio: 'inherit' });
     } catch {
       console.warn('[!] git pull skipped (offline or diverged); using cached dictionary.');
     }
