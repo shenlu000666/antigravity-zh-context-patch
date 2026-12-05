@@ -1,0 +1,30 @@
+{
+  "name": "antigravity-zh-context-patch",
+  "version": "1.0.0",
+  "description": "Lightweight Chinese localization auto-sync & real official transcript context/turn badge injector for Google Antigravity 2.0+.",
+  "main": "install.cjs",
+  "bin": {
+    "agy-zh-ctx": "./install.cjs"
+  },
+  "scripts": {
+    "patch": "node install.cjs",
+    "patch:restart": "node install.cjs --restart",
+    "patch:context-only": "node install.cjs --context-only",
+    "patch:zh-only": "node install.cjs --zh-only",
+    "restore": "node install.cjs --restore",
+    "test": "node test/smoke-test.cjs"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "localization",
+    "zh-cn",
+    "chinese",
+    "context-window",
+    "tokens"
+  ],
+  "license": "MIT"
+}

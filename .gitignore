@@ -1,0 +1,7 @@
+.cache/
+node_modules/
+*.asar
+*.patched
+*.tmp
+.DS_Store
+Thumbs.db
